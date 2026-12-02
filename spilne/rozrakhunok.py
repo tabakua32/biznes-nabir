@@ -179,7 +179,7 @@ def stsenarii(prodazhi_po_misiatsiakh, zarobitok_z_prodazhu, postiini_vytraty,
     Вхід: ті самі, що в model_12_misiatsiv, плюс
         mnozhnyky — словник {назва сценарію: множник продажів}.
     За замовчуванням: песимістичний 0.5 (як у зошиті: «продажі удвічі менші»),
-    базовий 1.0, оптимістичний 1.5. [ПОТРІБНЕ УТОЧНЕННЯ: зошит задає лише
+    базовий 1.0, оптимістичний 1.5. [за замовчуванням; власник може змінити. Зошит задає лише
     песимістичний множник; оптимістичний 1.5 — значення за замовчуванням, власник його змінює.]
 
     Результат: для кожного сценарію — прибуток за весь строк, накопичений результат
@@ -207,6 +207,101 @@ def stsenarii(prodazhi_po_misiatsiakh, zarobitok_z_prodazhu, postiini_vytraty,
     }
 
 
+
+def serednie(znachennia):
+    """Середнє значення, напр. середня ціна конкурентів чи середні витрати клієнта.
+
+    Вхід: znachennia — список чисел (порожні пропускаються).
+    """
+    chysla = [z for z in znachennia if z is not None]
+    return {"вхід": {"значення": chysla},
+            "формула": "сума значень / кількість значень",
+            "результат": {"середнє": _okrugl(_dilennia(sum(chysla), len(chysla)))}}
+
+
+def chastka(chastyna, tsile):
+    """Частка у відсотках, напр. скільки респондентів підтвердили проблему.
+
+    Вхід: chastyna — скільки; tsile — зі скількох.
+    """
+    v = _dilennia(chastyna, tsile)
+    return {"вхід": {"частина": chastyna, "ціле": tsile},
+            "формула": "частина / ціле × 100",
+            "результат": {"частка, %": _okrugl(None if v is None else v * 100, 1)}}
+
+
+def karta_produktiv(produkty, porih_zrostannia=0.10, porih_syly=6):
+    """Карта продуктів як у вкладці «11 Карта продуктів»: маржинальний прибуток, частки, група 80/20, квадрант BCG.
+
+    Вхід:
+        produkty — список словників {"назва", "виручка", "маржинальність" (дріб),
+                   "зміна_продажів" (дріб), "сила" (1–10)};
+        porih_zrostannia — «Зростання власних продажів за рік від:», дріб;
+        porih_syly — «Ми сильні», якщо оцінка проти конкурентів не нижча за це число.
+    """
+    rjadky = []
+    for p in produkty:
+        prybutok = p["виручка"] * p["маржинальність"]
+        rjadky.append({"назва": p["назва"], "маржинальний прибуток": _okrugl(prybutok),
+                       "зростає": p["зміна_продажів"] >= porih_zrostannia,
+                       "сильні": p["сила"] >= porih_syly})
+    pozytyvnyi = sum(r["маржинальний прибуток"] for r in rjadky if r["маржинальний прибуток"] > 0)
+    nakop = 0
+    for r in sorted(rjadky, key=lambda r: -r["маржинальний прибуток"]):
+        chast = _dilennia(max(r["маржинальний прибуток"], 0), pozytyvnyi) or 0
+        poperednia = nakop
+        nakop += chast
+        r["частка позитивного прибутку, %"] = _okrugl(chast * 100, 1)
+        r["накопичена частка, %"] = _okrugl(nakop * 100, 1)
+        r["група 80/20"] = "А" if poperednia < 0.8 and chast > 0 else "Б"
+        r["квадрант"] = {(True, True): "зірка", (False, True): "дійна корова",
+                         (True, False): "знак питання", (False, False): "баласт"}[(r["зростає"], r["сильні"])]
+    return {"вхід": {"продукти": produkty, "поріг зростання": porih_zrostannia, "поріг сили": porih_syly},
+            "формула": "маржинальний прибуток = виручка × маржинальність; частка = прибуток / сума позитивних прибутків; "
+                       "група А — продукти, що разом дають перші 80 %; квадрант за зростанням і силою",
+            "результат": {"продукти": rjadky}}
+
+
+def zvazhenyi_zarobitok(produkty):
+    """Середньозважений заробіток з продажу для кількох продуктів.
+
+    Вхід: produkty — список {"назва", "заробіток_з_продажу", "продажі_шт"}.
+    """
+    shtuk = sum(p["продажі_шт"] for p in produkty)
+    suma = sum(p["заробіток_з_продажу"] * p["продажі_шт"] for p in produkty)
+    return {"вхід": {"продукти": produkty},
+            "формула": "сума(заробіток × продажі) / сума продажів",
+            "результат": {"середньозважений заробіток з продажу": _okrugl(_dilennia(suma, shtuk))}}
+
+
+def kanal_bez_pokaziv(biudzhet, zaiavky, chastka_v_prodazh, vynahoroda_na_zamovlennia, tsina, sobivartist):
+    """Канал без показів (партнери, події, точка): від заявок до чистого заробітку з замовлення.
+
+    Вхід: biudzhet — грн на місяць; zaiavky — очікувані заявки на місяць;
+          chastka_v_prodazh — частка заявок у продаж, дріб; решта як у kanal.
+    """
+    prodazhi = zaiavky * chastka_v_prodazh
+    vartist = _dilennia(biudzhet, prodazhi)
+    povna = None if vartist is None else vartist + vynahoroda_na_zamovlennia
+    return {"вхід": {"бюджет": biudzhet, "заявки": zaiavky, "частка в продаж": chastka_v_prodazh,
+                     "винагорода": vynahoroda_na_zamovlennia, "ціна": tsina, "собівартість": sobivartist},
+            "формула": "продажі = заявки × частка; вартість клієнта = бюджет / продажі; "
+                       "повна вартість = вартість клієнта + винагорода; чистий заробіток = ціна − собівартість − повна вартість",
+            "результат": {"продажі на місяць": _okrugl(prodazhi, 1), "вартість одного клієнта": _okrugl(vartist),
+                          "повна вартість клієнта": _okrugl(povna),
+                          "чистий заробіток з замовлення": _okrugl(None if povna is None else tsina - sobivartist - povna)}}
+
+
+def proideno_shliakhu(bulo, plan, fakt):
+    """«Пройдено шляху» як у вкладці «22 Зустріч через місяць».
+
+    Вхід: bulo — було; plan — план через 90 днів; fakt — факт через місяць.
+    """
+    v = _dilennia(fakt - bulo, plan - bulo)
+    return {"вхід": {"було": bulo, "план": plan, "факт": fakt},
+            "формула": "(факт − було) / (план − було) × 100",
+            "результат": {"пройдено шляху, %": _okrugl(None if v is None else v * 100, 1)}}
+
 if __name__ == "__main__":
     import json
 
@@ -226,3 +321,10 @@ if __name__ == "__main__":
                            startovi_vkladennia=80000)
     pokazaty("Підсумок 12 місяців", {k: v for k, v in m["результат"].items() if k != "по місяцях"})
     pokazaty("Три сценарії", stsenarii(prodazhi, na_odynytsiu, 30000, 80000)["результат"])
+    print(karta_produktiv([
+        {"назва": "Продукт 1", "виручка": 600000, "маржинальність": 0.4, "зміна_продажів": 0.15, "сила": 8},
+        {"назва": "Продукт 2", "виручка": 300000, "маржинальність": 0.3, "зміна_продажів": -0.05, "сила": 7},
+        {"назва": "Продукт 3", "виручка": 100000, "маржинальність": 0.1, "зміна_продажів": 0.2, "сила": 4},
+    ])["результат"])
+    print(kanal_bez_pokaziv(5000, 20, 0.25, 50, 1200, 600)["результат"])
+    print(proideno_shliakhu(10, 30, 18)["результат"])
