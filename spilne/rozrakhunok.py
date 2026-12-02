@@ -28,7 +28,7 @@ def _dilennia(a, b):
 
 
 def kanal(cpm, biudzhet, ctr, konv_storinky, konv_v_pokupku,
-          vynahoroda_na_zamovlennia, tsina, sobivartist):
+          vynahoroda_na_zamovlennia, tsina, sobivartist, pokupok_vid_klienta=1):
     """Маркетинговий розрахунок одного каналу: від показів до чистого заробітку з замовлення.
 
     Вхід:
@@ -75,7 +75,9 @@ def kanal(cpm, biudzhet, ctr, konv_storinky, konv_v_pokupku,
                       "покупки": _okrugl(pokupky, 1),
                       "вартість залучення клієнта": _okrugl(vartist_zaluchennia),
                       "повна вартість клієнта": _okrugl(povna_vartist),
-                      "чистий заробіток з замовлення": _okrugl(chystyi)},
+                      "чистий заробіток з замовлення": _okrugl(chystyi),
+                      "покупок від одного клієнта": pokupok_vid_klienta,
+                      "чистий заробіток з клієнта за всі покупки": _okrugl(None if chystyi is None else chystyi + (tsina - sobivartist) * (pokupok_vid_klienta - 1))},
     }
 
 
@@ -274,7 +276,7 @@ def zvazhenyi_zarobitok(produkty):
             "результат": {"середньозважений заробіток з продажу": _okrugl(_dilennia(suma, shtuk))}}
 
 
-def kanal_bez_pokaziv(biudzhet, zaiavky, chastka_v_prodazh, vynahoroda_na_zamovlennia, tsina, sobivartist):
+def kanal_bez_pokaziv(biudzhet, zaiavky, chastka_v_prodazh, vynahoroda_na_zamovlennia, tsina, sobivartist, pokupok_vid_klienta=1):
     """Канал без показів (партнери, події, точка): від заявок до чистого заробітку з замовлення.
 
     Вхід: biudzhet — грн на місяць; zaiavky — очікувані заявки на місяць;
@@ -289,7 +291,8 @@ def kanal_bez_pokaziv(biudzhet, zaiavky, chastka_v_prodazh, vynahoroda_na_zamovl
                        "повна вартість = вартість клієнта + винагорода; чистий заробіток = ціна − собівартість − повна вартість",
             "результат": {"продажі на місяць": _okrugl(prodazhi, 1), "вартість одного клієнта": _okrugl(vartist),
                           "повна вартість клієнта": _okrugl(povna),
-                          "чистий заробіток з замовлення": _okrugl(None if povna is None else tsina - sobivartist - povna)}}
+                          "чистий заробіток з замовлення": _okrugl(None if povna is None else tsina - sobivartist - povna),
+                          "чистий заробіток з клієнта за всі покупки": _okrugl(None if povna is None else (tsina - sobivartist) * pokupok_vid_klienta - povna)}}
 
 
 def proideno_shliakhu(bulo, plan, fakt):
