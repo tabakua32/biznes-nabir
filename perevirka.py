@@ -4,7 +4,8 @@
 Запуск з кореня репозиторію:  python3 perevirka.py
 Червоне повертає код 1. Жовте не блокує.
 
-Повноту змісту проти донорів рахує окремий скрипт build/coverage.py на англійській збірці.
+Перевіряє: стандарт SKILL.md, поля «Рішення», посилання на файли й розділи,
+поля зошита, словник, службові позначки.
 """
 import re
 import sys
@@ -70,8 +71,69 @@ def check_skill(d):
         err(w, f"немає розділів: {[s for s, i in zip(SECTIONS, pos) if i < 0]}")
     elif pos != sorted(pos):
         err(w, "розділи не в порядку скелета")
-    if not (d / "references" / "losses.md").exists():
-        err(w, "немає references/losses.md")
+
+
+def zlabels():
+    out = set()
+    for line in (ROOT / "ZOSHYT.md").read_text(encoding="utf-8").splitlines():
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c) == 3 and c[1] in ("вводить людина", "формула", "довідник", "службове"):
+            out.add(norm(c[0]))
+        if line.startswith("## "):
+            out.add(norm(line[3:]))
+    return out
+
+
+def slovnyk():
+    banned, used, allowed = set(), set(), set()
+    text = (ROOT / "SLOVNYK.md").read_text(encoding="utf-8")
+    exc = text.split("## Винятки")[1] if "## Винятки" in text else ""
+    allowed = {norm(x) for x in re.findall(r"«([^»]+)»", exc)}
+    for line in text.split("## Винятки")[0].splitlines():
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if len(c) < 3 or c[0] in ("Вживаємо", "") or set(c[0]) <= set("-: "):
+            continue
+        used.add(norm(c[0]))
+        src = re.sub(r"\([^)]*\)", "", c[1])
+        for it in re.findall(r"«([^»]+)»", src) + re.split(r",", re.sub(r"«[^»]+»", "", src)):
+            it = norm(it)
+            if it and it != "—" and (len(it) > 3 or " " in it):
+                banned.add(it)
+    return banned - used, allowed
+
+
+SERVICE = re.compile(r"\[(БЕЗ ДОНОРА|ПОТРІБНЕ|NO DONOR|NEEDS DECISION)|^\s*>?\s*Джерело:|losses\.md|OPEN-QUESTIONS|github\.com/(?!tabakua32)")
+
+
+def discipline(files, heads):
+    banned, allowed = slovnyk()
+    zl = zlabels()
+    for p in files:
+        rel = str(p.relative_to(ROOT))
+        if rel in ("SLOVNYK.md", "DZHERELA.md"):
+            continue
+        code = False
+        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if line.strip().startswith("```"):
+                code = not code; continue
+            if code:
+                continue
+            if SERVICE.search(line):
+                err(rel, f"службовий рядок {n}: {line.strip()[:70]}")
+            for m in re.finditer(r"розділ[іуом]*\s+«([^»]+)»", line):
+                x = norm(m.group(1))
+                if not any(x == h or x in h for h in heads):
+                    err(rel, f"рядок {n}: розділу «{m.group(1)}» немає")
+            low = norm(line)
+            inline = [z for z in zl if len(z) > 5 and z in low]
+            if line.lstrip().startswith("|") and inline:
+                continue
+            for b in banned:
+                if not re.search(r"(?<![а-яіїєґa-zʼ])" + re.escape(b) + r"(?![а-яіїєґa-zʼ])", low):
+                    continue
+                if any(b in z for z in inline) or any(b in a and a in low for a in allowed):
+                    continue
+                err(rel, f"рядок {n}: «{b}» поза словником")
 
 
 def main():
@@ -85,8 +147,6 @@ def main():
         if f"skills/{d.name}/SKILL.md" not in agents:
             err("AGENTS.md", f"немає команди для {d.name}")
 
-    oq = ROOT / "OPEN-QUESTIONS.md"
-    open_q = oq.read_text(encoding="utf-8") if oq.exists() else ""
     marked = 0
     for p in md_files():
         rel = str(p.relative_to(ROOT))
@@ -95,17 +155,17 @@ def main():
             url = url.split("#")[0].rstrip(".,;")
             if not (ROOT / url).exists():
                 err(rel, f"посилання на неіснуючий файл: {url}")
-        service = rel.startswith("losses") or rel.endswith("losses.md") or rel in ("SLOVNYK.md", "OPEN-QUESTIONS.md")
+        service = rel in ("SLOVNYK.md", "DZHERELA.md")
         if not service:
             for f in DEC.findall(t):
                 if "назва поля" in f or "<" in f:
                     continue
                 if norm(f) not in decisions:
                     err(rel, f"поле «Рішення → {f.strip()}» не знайдено в kartky/BUSINESS.md")
-            if MARK.search(t):
-                marked += 1
-                if rel not in open_q:
-                    warn(rel, "має [ПОТРІБНЕ РІШЕННЯ], але не згаданий в OPEN-QUESTIONS.md")
+
+    files = [p for p in md_files()]
+    heads = {norm(re.sub(r"[*`]", "", h)) for p in files for h in re.findall(r"^#{1,6}\s+(.+)$", p.read_text(encoding="utf-8"), re.M)}
+    discipline(files, heads)
 
     texts = {d.name: norm("\n".join(p.read_text(encoding="utf-8") for p in d.rglob("*.md"))) for d in skills}
     owned = zoshyt_owned()
@@ -118,7 +178,7 @@ def main():
             err(f"skills/{owner}", f"поле зошита не згадане: {tab} → {label}")
 
     print(f"Скілів: {len(skills)}. Полів «Рішення» в картці: {len(decisions)}. "
-          f"Полів зошита з власником: {len(owned)}, не згадано: {missed}. Файлів із відкритими рішеннями: {marked}.")
+          f"Полів зошита з власником: {len(owned)}, не згадано: {missed}. ")
     for w_ in warnings: print("ЖОВТЕ ", w_)
     for e in errors: print("ЧЕРВОНЕ", e)
     print(f"Підсумок: {len(errors)} помилок, {len(warnings)} попереджень.")

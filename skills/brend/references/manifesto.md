@@ -169,6 +169,3 @@
 #### Бренд як провідник (не герой) — чого досягає клієнт, а не бренд
 
 #### Відкриті питання / напруги з модулем 20 Позиціонування та модулем 10 Навіщо
-
-Джерело: bb/brand-manifesto — https://github.com/arnabbagxd/Brand-building-skills/blob/HEAD/skills/brand-manifesto/SKILL.md
-Джерело: ecc/narrative-story — https://github.com/affaan-m/ECC/blob/HEAD/.agents/skills/brand-discovery/references/60_narrative-story.md

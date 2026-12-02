@@ -38,7 +38,7 @@ description: Будує першу версію продукту, асортим
 ## Перевір сам
 
 - Готовність: «Повний список продуктів із цінами, собівартістю й маржею» (складова 8, https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/rishennia-i-pitch/references/readiness.md).
-- Власні перевірки донора перед видачею: «Чекліст ціноутворення» у https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/produkt-i-tsina/references/pricing.md і «Короткий чекліст» у https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/produkt-i-tsina/references/monetizing.md; таблиця балансу в https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/produkt-i-tsina/references/assortment.md.
+- Власні перевірки перед видачею: «Чекліст ціноутворення» у https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/produkt-i-tsina/references/pricing.md і «Короткий чекліст» у https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/produkt-i-tsina/references/monetizing.md; таблиця балансу в https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/produkt-i-tsina/references/assortment.md.
 - Кожна ціна закінчується «бо», яке простежується до даних клієнта, витрат або названого конкурента.
 
 ## Рядки для картки
@@ -48,4 +48,4 @@ description: Будує першу версію продукту, асортим
 Рішення → ціни: <ціна за продуктом / рівнем, маржа>
 ```
 
-Чого бракує, добирай сам: з розмови, пошуком із джерелом, чесним припущенням із позначкою. Питай лише те, що знає тільки власник.
+Чого бракує, добирай сам: з розмови, пошуком із джерелом, чесною оцінкою з позначкою «без джерела». Питай лише те, що знає тільки власник.

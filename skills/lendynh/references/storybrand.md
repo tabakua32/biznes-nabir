@@ -80,5 +80,3 @@
 25-39: Основна структура є, але прогалини шкодять конверсії.
 Менше 25: Потрібне суттєве переписування. Почни з BrandScript.
 ```
-
-Джерело: fp/storybrand-examples — https://github.com/getagentseal/founder-playbook/blob/HEAD/skills/storybrand/examples.md

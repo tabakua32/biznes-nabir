@@ -24,7 +24,7 @@
 - Який тип сторінки? (головна, лендинг, ціни, продукт чи послуга, про нас)
 - Яка ОДНА головна дія, якої ти хочеш від відвідувачів?
 
-### 2. Аудиторія
+### 2. Сегмент
 - Хто ідеальний клієнт?
 - Яку проблему він намагається розвʼязати?
 - Які в нього заперечення чи сумніви?
@@ -256,8 +256,3 @@
 ### Мета-вміст (якщо доречно)
 - Заголовок сторінки (для SEO)
 - Мета-опис
-
----
-
-Джерело: mk/brand-voice — https://github.com/coreyhaines31/marketingskills/blob/HEAD/skills/product-marketing/references/brand-voice.md
-Джерело: mk/copywriting — https://github.com/coreyhaines31/marketingskills/blob/HEAD/skills/copywriting/SKILL.md (діагностика, фільтр із трьох питань і «розклади й зафіксуй» адаптовано донором із improved-copywriting skill від Profound, MIT)

@@ -37,7 +37,32 @@ branded vehicle on urban street, 3/4 front angle view, professional car wrap, mo
 folded polo shirt on clean background, embroidered logo on chest, premium fabric texture, product photography
 ```
 
-### Модифікатори стилю
+#### Допис (стрічка Instagram / Facebook)
+```
+social media feed post design for brand '[BRAND_NAME]', 4:5 vertical format 1080x1350, [COLORS] palette, bold simple composition, one focal subject, generous empty area in the [TOP/BOTTOM] third reserved for headline text, logo small in corner, no text rendered in image
+```
+
+#### Сторіс
+```
+vertical story design 9:16 format 1080x1920 for brand '[BRAND_NAME]', [COLORS] palette, full-bleed background, central subject in the middle 60% of the frame, top 250px and bottom 250px kept clear of important elements, space for a call-to-action sticker, no text rendered in image
+```
+
+#### Аватар
+```
+square 1:1 profile avatar for brand '[BRAND_NAME]', logo mark centered on solid [BACKGROUND_COLOR] background, fits inside a circular crop with safe margin, high contrast, readable at 110x110 px, flat clean design, no small details, no text other than the logo
+```
+
+#### Пакування
+```
+product packaging mockup for brand '[BRAND_NAME]', [PACKAGE_TYPE: box / paper bag / label on jar / pouch], logo on front panel, [COLORS] colors, [MATERIALS] material with [FINISHES] finish, 3/4 angle on neutral surface, soft studio lighting, photorealistic product photography
+```
+
+Правила для чотирьох носіїв вище:
+- Текст допису й сторіс накладає власник у редакторі (Canva чи подібному) поверх зображення: генератор зображень часто спотворює літери, тому в промпті лишаємо вільну зону й пишемо `no text rendered in image`.
+- Кольори, шрифт і логотип — лише з `kartky/DESIGN.md`; у `[COLORS]` підставляй HEX-коди звідти.
+- До кожного промпту додавай модифікатори якості й негативний промпт нижче.
+
+### Модифікатори стилю зображень
 
 #### Корпоративний мінімалізм
 ```
@@ -87,13 +112,11 @@ photorealistic, professional photography, high quality, 8k resolution, detailed,
 blurry, low quality, distorted text, misspelled, amateur, clipart, cartoon, illustration, watermark
 ```
 
-## Носії, потрібні брендбуку [БЕЗ ДОНОРА]
+## Носії, потрібні брендбуку
 
 З ТЗ спринту, складова 7.
 
 - Онлайн: допис, сторіс, аватар.
 - Офлайн: вивіска, пакування, візитка чи мерч.
 - У брендбуку показано щонайменше 4 носії.
-- Модифікатори вище покривають візитку, фірмовий бланк, вивіску в офісі, транспорт і одяг. Модифікатори промптів для допису, сторіс, аватара й пакування: [ПОТРІБНЕ РІШЕННЯ: донора немає; писати їх із базової структури промпта вище чи лишити інструменту зображень власника? Поки що: будуй їх із базової структури промпта вище й кажи, що донора для них немає.]
-
-Джерело: uu/cip-prompts — https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/HEAD/.claude/skills/design/references/cip-prompt-engineering.md
+- Модифікатори вище покривають усі носії брендбуку: допис, сторіс, аватар, пакування, візитку, фірмовий бланк, вивіску в офісі, транспорт і одяг.

@@ -62,6 +62,3 @@
 
 ### Формат виводу
 Закінчуй кожну збірку п'ятьма рядками: створені файли, відсоток покриття, три найбільші прогалини, що не вдалося підтвердити, і наступний крок, який ти пропонуєш.
-
-Джерело: kw/smb-onboard — https://github.com/anthropics/knowledge-work-plugins/blob/HEAD/small-business/skills/smb-onboard/SKILL.md
-Джерело: vx/business-context-builder — https://github.com/VexloCa/toolbox/blob/HEAD/skills/business-context-builder/SKILL.md

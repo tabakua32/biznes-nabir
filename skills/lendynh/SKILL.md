@@ -19,7 +19,7 @@ description: Перетворює оффер, обраний сегмент, ф�
 ## Кроки
 
 1. Збери вхідні дані з картки й попередніх результатів. Бракує доказів: бери логіку або демонстрацію, ніколи не вигадуй цифр, відгуків чи імен. Читай: https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/lendynh/references/screens-copy.md (розділи «Вхідні дані», «Поведінка асистента», пункт 1 «Витягни ключові елементи»).
-2. Спочатку збудуй структуру, потім пиши текст розділ за розділом у `kartky/LANDING.md`. Перелік екранів для послуги чи продукту: https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/lendynh/references/html-build.md (розділ «Набори екранів»). Порядок письма й формат результату: screens-copy.md (розділи «Структура лендингу», «Поведінка асистента», «Формат результату»). Правила структури сторінки: https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/spilne/kopiraityng/frameworks.md.
+2. Спочатку збудуй структуру, потім пиши текст розділ за розділом у `kartky/LANDING.md`. Перелік екранів для послуги, продукту чи події: https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/lendynh/references/html-build.md (розділ «Набори екранів»). Порядок письма й формат результату: screens-copy.md (розділи «Структура лендингу», «Поведінка асистента», «Формат результату»). Правила структури сторінки: https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/spilne/kopiraityng/frameworks.md.
 3. Оціни повідомлення. Читай: https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/lendynh/references/storybrand.md (розділ «Швидка діагностика: чи працює ваше повідомлення?»; розібраний приклад показує заповнену форму). Виправ найнижчі пункти, перш ніж іти далі.
 4. Перевір тексти за https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/spilne/kopiraityng.md (розділ «Перевірка перед видачею»), потім за https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/spilne/kopiraityng/ai-tells.md, перш ніж щось показувати.
 5. Перевір тексти на конверсію. Читай: https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/lendynh/references/cro-check.md (розділи «Початкова оцінка», «Рамка аналізу CRO», «CRO лендингу», «Оптимізація форм»).
@@ -36,13 +36,13 @@ description: Перетворює оффер, обраний сегмент, ф�
 ## Перевір сам
 
 - Готовність: жодна складова спринту не покриває цей скіл, тож у readiness.md для нього немає рядка (https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/rishennia-i-pitch/references/readiness.md); критерієм слугують перевірки нижче.
-- Перевірки донора: оцінка повідомлення в storybrand.md (ціль 40+ із 50); рамка CRO в cro-check.md; перевірка перед видачею в `spilne/kopiraityng.md`; передстартова перевірка в `spilne/dyzain/antislop.md`.
+- Власні перевірки: оцінка повідомлення в storybrand.md (ціль 40+ із 50); рамка CRO в cro-check.md; перевірка перед видачею в `spilne/kopiraityng.md`; передстартова перевірка в `spilne/dyzain/antislop.md`.
 - Власник може перевірити сам: незнайомець за 5 секунд називає, що ви робите; лише одна цільова дія; кольори, шрифти й логотип збігаються з `DESIGN.md`.
 
 ## Рядки для картки
 
 ```
-Рішення → лендинг: <набір екранів (послуга чи продукт); цільова дія; назва HTML-файлу>
+Рішення → лендинг: <набір екранів (послуга, продукт чи подія); цільова дія; назва HTML-файлу>
 ```
 
-Чого бракує, добирай сам: з розмови, пошуком із джерелом, чесним припущенням із позначкою. Питай лише те, що знає тільки власник.
+Чого бракує, добирай сам: з розмови, пошуком із джерелом, чесною оцінкою з позначкою «без джерела». Питай лише те, що знає тільки власник.

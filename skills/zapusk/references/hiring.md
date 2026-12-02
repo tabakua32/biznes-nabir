@@ -96,5 +96,3 @@
 ## Завершальна пропозиція
 
 Закінчи одним рядком про те, що створено, — пакет для ролі, за назвою. Не більше трьох пропозицій, і ніколи не повторюй ту, яку користувач уже відхилив у цій сесії.
-
-Джерело: kw/job-post-builder — https://github.com/anthropics/knowledge-work-plugins/blob/HEAD/small-business/skills/job-post-builder/SKILL.md

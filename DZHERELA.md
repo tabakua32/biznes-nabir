@@ -1,8 +1,6 @@
 # Джерела
 
-Набір зібрано з відкритих скілів і шаблонів: комбінування майже дослівне англійською, потім переклад українською. Що з кожного донора збережено, злито чи відкинуто й чому — у `references/losses.md` кожного скіла і в теці `losses/`.
-
-Англійська збірка, карта змісту й скрипт повноти лежать у теці `build/`.
+Набір зібрано з відкритих скілів і шаблонів: комбінування майже дослівне англійською, потім переклад українською. Нижче — репозиторії з ліцензіями й файли, з яких узято текст. Чат під час роботи ці репозиторії не відкриває: усе потрібне вже лежить у наборі.
 
 ## Репозиторії
 
@@ -31,7 +29,7 @@
 | [welltraum/minto](https://github.com/welltraum/minto) | MIT |
 | [zdenekmach/consulting-frameworks](https://github.com/zdenekmach/consulting-frameworks) | немає |
 
-## Файли-донори
+## Файли-першоджерела
 
 | Позначка | Файл |
 |---|---|
@@ -71,7 +69,7 @@
 | `pl/agents` | [ilindaniel__ponytail-lite/AGENTS.md](https://github.com/ilindaniel/ponytail-lite/blob/HEAD/AGENTS.md) |
 | `pl/readme` | [ilindaniel__ponytail-lite/README.md](https://github.com/ilindaniel/ponytail-lite/blob/HEAD/README.md) |
 | `mp/grilling` | [mattpocock__skills/skills/productivity/grilling/SKILL.md](https://github.com/mattpocock/skills/blob/HEAD/skills/productivity/grilling/SKILL.md) |
-| `loc/grilling` | local__grilling/SKILL.md |
+| `loc/grilling` | локальний файл автора набору: grilling SKILL.md |
 | `fp/storybrand-examples` | [getagentseal__founder-playbook/skills/storybrand/examples.md](https://github.com/getagentseal/founder-playbook/blob/HEAD/skills/storybrand/examples.md) |
 | `fp/lean-startup` | [getagentseal__founder-playbook/skills/lean-startup/SKILL.md](https://github.com/getagentseal/founder-playbook/blob/HEAD/skills/lean-startup/SKILL.md) |
 | `fp/obviously-awesome` | [getagentseal__founder-playbook/skills/obviously-awesome/SKILL.md](https://github.com/getagentseal/founder-playbook/blob/HEAD/skills/obviously-awesome/SKILL.md) |
@@ -105,10 +103,10 @@
 | `uu/cip-prompts` | [nextlevelbuilder__ui-ux-pro-max-skill/.claude/skills/design/references/cip-prompt-engineering.md](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/HEAD/.claude/skills/design/references/cip-prompt-engineering.md) |
 | `cv/brand-naming` | [mike-coulbourn__claude-vibes/plugins/vibes/skills/brand-naming-strategies/SKILL.md](https://github.com/mike-coulbourn/claude-vibes/blob/HEAD/plugins/vibes/skills/brand-naming-strategies/SKILL.md) |
 | `wt/minto` | [welltraum__minto/plugins/minto/skills/minto/SKILL.md](https://github.com/welltraum/minto/blob/HEAD/plugins/minto/skills/minto/SKILL.md) |
-| `loc/researcher` | local__donory/researcher.md |
-| `loc/logo-maker` | local__donory/logo-maker.md |
-| `loc/logo-checker` | local__donory/logo-checker.md |
-| `loc/sprint` | local__sprint/sprint-spec.md |
+| `loc/researcher` | локальний файл автора набору: researcher.md |
+| `loc/logo-maker` | локальний файл автора набору: logo-maker.md |
+| `loc/logo-checker` | локальний файл автора набору: logo-checker.md |
+| `loc/sprint` | ТЗ «Концепт-спринт 72» |
 | `ecc/purpose-why` | [affaan-m__ECC/.agents/skills/brand-discovery/references/10_purpose-why.md](https://github.com/affaan-m/ECC/blob/HEAD/.agents/skills/brand-discovery/references/10_purpose-why.md) |
 | `ecc/personality-archetype` | [affaan-m__ECC/.agents/skills/brand-discovery/references/40_personality-archetype.md](https://github.com/affaan-m/ECC/blob/HEAD/.agents/skills/brand-discovery/references/40_personality-archetype.md) |
 | `ecc/narrative-story` | [affaan-m__ECC/.agents/skills/brand-discovery/references/60_narrative-story.md](https://github.com/affaan-m/ECC/blob/HEAD/.agents/skills/brand-discovery/references/60_narrative-story.md) |

@@ -240,7 +240,3 @@
 - Перевір, що домен ще вільний (це може швидко змінитись)
 - Порекомендуй купити негайно
 - Перевір конфлікти з торговельними марками
-
----
-
-Джерело: cv/brand-naming — https://github.com/mike-coulbourn/claude-vibes/blob/HEAD/plugins/vibes/skills/brand-naming-strategies/SKILL.md

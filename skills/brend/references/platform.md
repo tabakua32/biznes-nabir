@@ -53,7 +53,7 @@
 |--------|-------|-----------------|
 | 10 | Мета / Навіщо | Sinek Golden Circle, Lencioni |
 | 20 | Позиціонування | Dunford "Obviously Awesome", шаблон Moore |
-| 30 | Аудиторія й ніша | Baker "Business of Expertise", ICP |
+| 30 | Сегмент і ніша | Baker "Business of Expertise", ICP |
 | 40 | Особистість і архетип | Mark & Pearson 12 archetypes, J. Aaker 5 dims |
 | 50 | Голос і тон | Настанови з тону голосу |
 | 60 | Наратив / Історія | Neumeier trueline, сюжетна арка бренду |
@@ -62,7 +62,7 @@
 
 Проходь модулі по порядку. Виконай прохання користувача перестрибнути модуль і познач пропуск.
 
-Модулі 10, 40, 60 і 90 ідуть далі в цьому файлі та в manifesto.md; модуль 50 — це tone-of-voice.md; модулі 20 і 30 тут не проходять: позиціонування й аудиторія беруться з ціннісної пропозиції та обраного сегмента попередніх команд; модуль 70 не використовується.
+Модулі 10, 40, 60 і 90 ідуть далі в цьому файлі та в manifesto.md; модуль 50 — це tone-of-voice.md; модулі 20 і 30 тут не проходять: позиціонування й сегмент беруться з ціннісної пропозиції та обраного сегмента попередніх команд; модуль 70 не використовується.
 
 ### Протокол запису стану
 
@@ -132,7 +132,7 @@
 >
 > **Мета:** Встановити характер бренду: як він поводився б, якби був
 > людиною. Особистість визначає тон, візуальний регістр і те, що відчувається
-> «у стилі бренду», а що «хибним». Чіткий архетип автоматизує сотню дрібних рішень.
+> «у дусі бренду», а що «хибним». Чіткий архетип автоматизує сотню дрібних рішень.
 
 ---
 
@@ -229,7 +229,7 @@
 
 ---
 
-#### 3. Аудиторія (з модуля 30)
+#### 3. Сегмент (з модуля 30)
 
 > **Портрет ідеального клієнта (ICP, один абзац):**
 >
@@ -318,8 +318,3 @@
 1.
 2.
 3.
-
-Джерело: ecc/brand-discovery — https://github.com/affaan-m/ECC/blob/HEAD/.agents/skills/brand-discovery/SKILL.md
-Джерело: ecc/purpose-why — https://github.com/affaan-m/ECC/blob/HEAD/.agents/skills/brand-discovery/references/10_purpose-why.md
-Джерело: ecc/personality-archetype — https://github.com/affaan-m/ECC/blob/HEAD/.agents/skills/brand-discovery/references/40_personality-archetype.md
-Джерело: ecc/synthesis — https://github.com/affaan-m/ECC/blob/HEAD/.agents/skills/brand-discovery/references/90_SYNTHESIS.md

@@ -158,5 +158,3 @@
 Коли наступний крок після форми заявки залежить від пошуку даних, зберігай коректні надіслання, обмежуй час очікування перевірки й давай корисний запасний варіант, коли кваліфікація невідома.
 
 Правила полів і прийом заявок: https://raw.githubusercontent.com/tabakua32/biznes-nabir/main/skills/test-popytu/references/intake.md.
-
-Джерело: mk/cro — https://github.com/coreyhaines31/marketingskills/blob/HEAD/skills/cro/SKILL.md
